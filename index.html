@@ -633,135 +633,128 @@
        ========================================== */
     .elector-card {
       width: 100%;
-      background: #ffffff;
-      border: 2px solid #003366;
-      border-radius: 14px;
-      padding: 16px 14px 12px;
-      box-shadow: 0 10px 25px -4px rgba(0, 0, 0, 0.1);
+      container: voter-card / inline-size;
+      background: linear-gradient(145deg, #f3efe9 0%, #eae5dc 55%, #e5dfd5 100%);
+      border: 1px solid #d6cfc3;
+      border-radius: 15px;
+      padding: clamp(12px, 4cqi, 18px) clamp(14px, 4.5cqi, 22px) clamp(14px, 4.2cqi, 20px);
+      box-shadow: 0 12px 26px -4px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.7);
       margin-bottom: 22px;
       text-align: left;
       position: relative;
-      overflow: hidden;
+      color: #141414;
     }
 
     .elector-card-header {
-      text-align: center;
-      border-bottom: 1.5px solid #003366;
-      padding-bottom: 8px;
-      margin-bottom: 12px;
+      display: grid;
+      grid-template-columns: clamp(40px, 12.5cqi, 54px) 1fr;
+      align-items: center;
+      gap: clamp(8px, 2.5cqi, 14px);
+      margin-bottom: clamp(10px, 3cqi, 15px);
     }
 
-    .elector-card-header .eci-flag {
-      font-size: 14px;
-      margin-bottom: 2px;
+    .eci-emblem-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #1c1917;
+    }
+
+    .eci-emblem-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .eci-header-text {
+      text-align: center;
+      padding-right: clamp(4px, 2cqi, 12px);
+    }
+
+    .elector-card-header .eci-org {
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: clamp(9.5px, 3cqi, 12.5px);
+      font-weight: 700;
+      color: #141414;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      line-height: 1.25;
     }
 
     .elector-card-header .eci-title {
-      font-family: 'Outfit', sans-serif;
-      font-size: 13.5px;
+      font-family: 'Outfit', 'Inter', Arial, sans-serif;
+      font-size: clamp(14px, 4.7cqi, 19.5px);
       font-weight: 800;
-      color: #003366;
-      letter-spacing: 0.5px;
+      color: #111111;
+      letter-spacing: 0.3px;
       text-transform: uppercase;
-      line-height: 1.2;
-    }
-
-    .elector-card-header .eci-telugu {
-      font-family: 'Noto Sans Telugu', sans-serif;
-      font-size: 10.5px;
-      font-weight: 700;
-      color: #ea580c;
-      margin-top: 1px;
+      line-height: 1.15;
+      margin-top: 2px;
     }
 
     .elector-card-grid {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      margin-bottom: 12px;
-    }
-
-    .elector-photo-col {
-      width: 105px;
-      flex-shrink: 0;
-      text-align: center;
-    }
-
-    .elector-photo-img {
-      width: 105px;
-      height: 125px;
-      object-fit: cover;
-      border: 1.5px solid #334155;
-      border-radius: 3px;
-      display: block;
-      background: #e2e8f0;
-    }
-
-    .elector-holo-badge {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #fde047 10%, #ca8a04 50%, #854d0e 100%);
-      border: 1px solid #a16207;
-      margin: 6px auto 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(82px, 25cqi, 108px);
+      align-items: start;
+      gap: clamp(10px, 3.2cqi, 16px);
     }
 
     .elector-details-col {
-      flex: 1;
+      min-inline-size: 0;
       display: flex;
       flex-direction: column;
-      gap: 5px;
-      font-size: 11.5px;
-      color: #0f172a;
+      gap: clamp(4px, 1.5cqi, 7px);
+      font-family: 'Inter', Arial, sans-serif;
+      color: #141414;
     }
 
-    .detail-line {
-      line-height: 1.35;
+    .detail-row {
+      display: flex;
+      align-items: baseline;
+      gap: clamp(5px, 1.8cqi, 9px);
+      font-size: clamp(10.5px, 3.25cqi, 13.5px);
+      line-height: 1.3;
+    }
+
+    .detail-row.epic-row {
+      margin-top: clamp(5px, 1.8cqi, 9px);
     }
 
     .detail-label {
-      font-size: 9.5px;
-      color: #64748b;
       font-weight: 700;
-      text-transform: uppercase;
-      display: block;
+      color: #18181b;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .detail-value {
-      font-size: 12px;
-      font-weight: 800;
-      color: #0f172a;
-    }
-
-    .detail-value.highlight {
-      color: #003366;
-    }
-
-    .elector-card-footer {
-      border-top: 1px solid #e2e8f0;
-      padding-top: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 9.5px;
-      color: #475569;
-      font-weight: 600;
-    }
-
-    .epic-number-badge {
-      font-family: 'Space Mono', monospace;
-      font-size: 11px;
       font-weight: 700;
-      color: #003366;
-      background: #f1f5f9;
-      border: 1px solid #cbd5e1;
-      padding: 2px 6px;
-      border-radius: 4px;
+      color: #111111;
+      text-transform: uppercase;
+      min-inline-size: 0;
+      overflow-wrap: anywhere;
+      letter-spacing: 0.15px;
+    }
+
+    .detail-row.epic-row .detail-value {
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .elector-photo-col {
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    .elector-photo-img {
+      width: 100%;
+      aspect-ratio: 5 / 6;
+      object-fit: cover;
+      border: 2px solid #18181b;
+      border-radius: 2px;
+      display: block;
+      background: #dbeafe;
     }
 
     /* Print media */
@@ -772,9 +765,12 @@
         position: absolute;
         left: 0;
         top: 0;
-        width: 100%;
+        width: 420px;
         margin: 0;
-        border: 2px solid #000;
+        border: 1.5px solid #44403c;
+        box-shadow: none;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
     }
   </style>
@@ -1259,64 +1255,77 @@
     <div id="screenCardResult" class="step-screen">
 
       <!-- THE OFFICIAL CARD -->
-      <div class="elector-card" id="printableElectorCard">
+      <article class="elector-card" id="printableElectorCard" aria-label="Election Commission of India Voter Identity Card">
         <!-- Header -->
         <div class="elector-card-header">
-          <div class="eci-flag">🇮🇳</div>
-          <div class="eci-title">ELECTION COMMISSION OF INDIA</div>
-          <div class="eci-telugu">భారత ఎన్నికల సంఘం · ELECTOR PHOTO IDENTITY CARD</div>
+          <div class="eci-emblem-wrap" aria-hidden="true">
+            <svg id="cardAshokaEmblem" class="eci-emblem-svg" viewBox="0 0 100 124" xmlns="http://www.w3.org/2000/svg">
+              <!-- State Emblem of India (Lion Capital of Ashoka) -->
+              <g fill="none" stroke="#1c1917" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Center Lion -->
+                <path d="M50 8 C43 8 39 14 40 22 C38 25 38 30 41 33 L41 56 L59 56 L59 33 C62 30 62 25 60 22 C61 14 57 8 50 8 Z" fill="#d6d0c4" stroke-width="2.2"/>
+                <path d="M44 18 C46 15 54 15 56 18 M45 23 L47 23 M53 23 L55 23 M47 29 Q50 32 53 29" stroke-width="1.8"/>
+                <path d="M42 35 Q45 38 43 43 M58 35 Q55 38 57 43 M46 37 L46 53 M50 36 L50 53 M54 37 L54 53" stroke-width="1.5"/>
+                <!-- Left Lion -->
+                <path d="M39 18 C30 16 22 21 21 30 C20 35 23 39 27 42 L29 56 L40 56 L40 31" fill="#d6d0c4" stroke-width="2.2"/>
+                <path d="M27 25 L30 25 M24 31 Q29 33 34 30 M28 38 Q33 41 36 47" stroke-width="1.5"/>
+                <!-- Right Lion -->
+                <path d="M61 18 C70 16 78 21 79 30 C80 35 77 39 73 42 L71 56 L60 56 L60 31" fill="#d6d0c4" stroke-width="2.2"/>
+                <path d="M73 25 L70 25 M76 31 Q71 33 66 30 M72 38 Q67 41 64 47" stroke-width="1.5"/>
+                <!-- Abacus & Dharma Chakra -->
+                <rect x="23" y="56" width="54" height="7" rx="2" fill="#c7bfb1" stroke-width="2"/>
+                <rect x="20" y="63" width="60" height="19" rx="3" fill="#dcd6ca" stroke-width="2"/>
+                <circle cx="50" cy="72.5" r="7.5" fill="#ede8df" stroke-width="2"/>
+                <circle cx="50" cy="72.5" r="1.8" fill="#1c1917" stroke="none"/>
+                <path d="M50 65 L50 80 M42.5 72.5 L57.5 72.5 M44.7 67.2 L55.3 77.8 M55.3 67.2 L44.7 77.8" stroke-width="1.1"/>
+                <!-- Side reliefs (Bull & Horse motifs) -->
+                <path d="M26 75 Q30 68 36 73 Q34 78 27 77 Z" fill="#1c1917" stroke="none"/>
+                <path d="M74 75 Q70 68 64 73 Q66 78 73 77 Z" fill="#1c1917" stroke="none"/>
+                <!-- Inverted Lotus Base -->
+                <path d="M24 82 L76 82 C74 91 66 96 50 96 C34 96 26 91 24 82 Z" fill="#c7bfb1" stroke-width="2"/>
+                <path d="M33 82 Q36 92 40 94 M43 82 Q45 93 47 95 M57 82 Q55 93 53 95 M67 82 Q64 92 60 94" stroke-width="1.4"/>
+                <rect x="29" y="96" width="42" height="5" rx="1.5" fill="#1c1917" stroke="none"/>
+              </g>
+              <text x="50" y="116" text-anchor="middle" font-family="serif" font-size="11.5" font-weight="700" fill="#1c1917">सत्यमेव जयते</text>
+            </svg>
+          </div>
+
+          <div class="eci-header-text">
+            <div class="eci-org">ELECTION COMMISSION OF INDIA</div>
+            <div class="eci-title">VOTER IDENTITY CARD</div>
+          </div>
         </div>
 
         <!-- Body -->
         <div class="elector-card-grid">
-          <div class="elector-photo-col">
-            <img id="cardVoterPhoto" class="elector-photo-img" src="" alt="Elector Photo" />
-            <div class="elector-holo-badge" title="National Holographic Emblem">🇮🇳</div>
-          </div>
-
           <div class="elector-details-col">
-            <div class="detail-line">
-              <span class="detail-label">Elector's Name:</span>
-              <span class="detail-value highlight" id="cardNameVal">XXXXXX XXXXXX</span>
+            <div class="detail-row">
+              <span class="detail-label">Name:</span>
+              <span class="detail-value" id="cardNameVal">XXXXXX XXXXXX</span>
             </div>
-            <div class="detail-line">
-              <span class="detail-label">Father's Name:</span>
+            <div class="detail-row">
+              <span class="detail-label">Gender:</span>
+              <span class="detail-value" id="cardGenderVal">MALE</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Date of Birth:</span>
+              <span class="detail-value" id="cardDobVal">14/05/2004</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Father’s Name:</span>
               <span class="detail-value" id="cardFatherVal">XXXXXX XXXXXX</span>
             </div>
-            <div class="detail-line">
-              <span class="detail-label">Gender & Date of Birth:</span>
-              <span class="detail-value" id="cardGenderDobVal">MALE · DOB: 2004-05-14 (21 Yrs)</span>
-            </div>
-            <div class="detail-line">
-              <span class="detail-label">Assembly Constituency:</span>
-              <span class="detail-value highlight">XXXXXX</span>
-            </div>
-            <div class="detail-line">
-              <span class="detail-label">District & State:</span>
-              <span class="detail-value">XXXXXX, ANDHRA PRADESH</span>
-            </div>
-            <div class="detail-line">
-              <span class="detail-label">Polling Station:</span>
-              <span class="detail-value" style="font-size:10.5px;">Polling Station No. XXXXXX</span>
-            </div>
-            <div class="detail-line">
-              <span class="detail-label">Biometric Status:</span>
-              <span class="detail-value" style="font-size:10.5px; color:#059669; font-weight:700;">✓ Verified (Fingerprint Match)</span>
+            <div class="detail-row epic-row">
+              <span class="detail-label">Voter ID No.</span>
+              <span class="detail-value" id="cardEpicVal">AND7849201</span>
             </div>
           </div>
-        </div>
 
-        <!-- Footer with EPIC -->
-        <div class="elector-card-footer">
-          <div>
-            <span>EPIC NO: </span>
-            <span class="epic-number-badge" id="cardEpicVal">AND7849201</span>
-          </div>
-          <div>
-            <span>Part No: XXX • AC: XXXXXX</span>
+          <div class="elector-photo-col">
+            <img id="cardVoterPhoto" class="elector-photo-img" src="" alt="Elector Photo" />
           </div>
         </div>
-      </div>
+      </article>
 
       <!-- Actions -->
       <button class="btn-action" onclick="restartApplicationFlow()">
@@ -1872,6 +1881,12 @@
       document.getElementById('camActionBtn').innerText = '📷 Capture Live Photo via Camera';
     }
 
+    function formatCardDob(isoDate) {
+      if (!isoDate || !isoDate.includes('-')) return isoDate || '14/05/2004';
+      const [yyyy, mm, dd] = isoDate.split('-');
+      return `${dd}/${mm}/${yyyy}`;
+    }
+
     function handlePhotoConfirm() {
       if (!userPhotoUrl) {
         document.getElementById('photoValidationMsg').style.display = 'block';
@@ -1886,9 +1901,10 @@
         'Generating official Elector Photo Identity Card...',
         () => {
           // Populate official card
-          document.getElementById('cardNameVal').innerText = currentUserName;
-          document.getElementById('cardFatherVal').innerText = currentRelativeName;
-          document.getElementById('cardGenderDobVal').innerText = `${currentGender} · DOB: ${currentDob} (${currentAge} Yrs)`;
+          document.getElementById('cardNameVal').innerText = (currentUserName || 'XXXXXX XXXXXX').toUpperCase();
+          document.getElementById('cardGenderVal').innerText = (currentGender || 'MALE').toUpperCase();
+          document.getElementById('cardDobVal').innerText = formatCardDob(currentDob);
+          document.getElementById('cardFatherVal').innerText = (currentRelativeName || 'XXXXXX XXXXXX').toUpperCase();
           document.getElementById('cardVoterPhoto').src = userPhotoUrl;
 
           // Official EPIC prefix (e.g. AND7841920)
@@ -1903,121 +1919,106 @@
     // ============================================
     // STEP 10: DOWNLOAD & RESTART
     // ============================================
+    function drawRoundedCardRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
     function downloadElectorCard() {
       const canvas = document.createElement('canvas');
-      canvas.width = 540;
-      canvas.height = 340;
+      canvas.width = 640;
+      canvas.height = 400;
       const ctx = canvas.getContext('2d');
 
-      // Card Background
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, 540, 340);
+      // Warm PVC Card Background
+      drawRoundedCardRect(ctx, 2, 2, 636, 396, 22);
+      const bgGrad = ctx.createLinearGradient(0, 0, 640, 400);
+      bgGrad.addColorStop(0, '#f3efe9');
+      bgGrad.addColorStop(0.55, '#eae5dc');
+      bgGrad.addColorStop(1, '#e5dfd5');
+      ctx.fillStyle = bgGrad;
+      ctx.fill();
 
-      // Border
-      ctx.strokeStyle = '#003366';
-      ctx.lineWidth = 3;
-      ctx.strokeRect(4, 4, 532, 332);
+      ctx.strokeStyle = '#d6cfc3';
+      ctx.lineWidth = 2;
+      ctx.stroke();
 
-      // Header Banner
-      ctx.fillStyle = '#003366';
-      ctx.fillRect(4, 4, 532, 54);
-
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 15px sans-serif';
+      // Header Text
+      ctx.fillStyle = '#141414';
       ctx.textAlign = 'center';
-      ctx.fillText('ELECTION COMMISSION OF INDIA', 270, 26);
+      ctx.font = 'bold 17px Arial, sans-serif';
+      ctx.fillText('ELECTION COMMISSION OF INDIA', 370, 52);
 
-      ctx.fillStyle = '#f97316';
-      ctx.font = '11px sans-serif';
-      ctx.fillText('భారత ఎన్నికల సంఘం · ELECTOR PHOTO IDENTITY CARD', 270, 44);
+      ctx.fillStyle = '#111111';
+      ctx.font = '800 28px Arial, sans-serif';
+      ctx.fillText('VOTER IDENTITY CARD', 370, 88);
 
-      // Details
+      // Details Column
+      const displayName = (currentUserName || 'XXXXXX XXXXXX').toUpperCase();
+      const displayGender = (currentGender || 'MALE').toUpperCase();
+      const displayDob = formatCardDob(currentDob);
+      const displayFather = (currentRelativeName || 'XXXXXX XXXXXX').toUpperCase();
+      const epic = document.getElementById('cardEpicVal').innerText;
+
+      const rows = [
+        { label: 'Name:', value: displayName, y: 150 },
+        { label: 'Gender:', value: displayGender, y: 192 },
+        { label: 'Date of Birth:', value: displayDob, y: 234 },
+        { label: "Father’s Name:", value: displayFather, y: 276 },
+        { label: 'Voter ID No.', value: epic, y: 334, bold: true }
+      ];
+
       ctx.textAlign = 'left';
-      ctx.fillStyle = '#64748b';
-      ctx.font = 'bold 9px sans-serif';
+      const labelX = 42;
+      const valueX = 194;
+      rows.forEach(row => {
+        ctx.fillStyle = '#18181b';
+        ctx.font = 'bold 18px Arial, sans-serif';
+        ctx.fillText(row.label, labelX, row.y);
 
-      const x = 160;
-      ctx.fillText("ELECTOR'S NAME:", x, 85);
-      ctx.fillStyle = '#003366';
-      ctx.font = 'bold 13.5px sans-serif';
-      ctx.fillText(currentUserName, x, 102);
+        ctx.fillStyle = '#111111';
+        ctx.font = row.bold ? '800 20px Arial, sans-serif' : 'bold 18px Arial, sans-serif';
+        ctx.fillText(row.value, valueX, row.y, 236);
+      });
 
-      ctx.fillStyle = '#64748b';
-      ctx.font = 'bold 9px sans-serif';
-      ctx.fillText("FATHER'S NAME:", x, 126);
-      ctx.fillStyle = '#0f172a';
-      ctx.font = 'bold 12.5px sans-serif';
-      ctx.fillText(currentRelativeName, x, 142);
-
-      ctx.fillStyle = '#64748b';
-      ctx.font = 'bold 9px sans-serif';
-      ctx.fillText("GENDER & DATE OF BIRTH:", x, 166);
-      ctx.fillStyle = '#0f172a';
-      ctx.font = 'bold 12px sans-serif';
-      ctx.fillText(`${currentGender} · DOB: ${currentDob} (${currentAge} Yrs)`, x, 182);
-
-      ctx.fillStyle = '#64748b';
-      ctx.font = 'bold 9px sans-serif';
-      ctx.fillText("ASSEMBLY CONSTITUENCY:", x, 206);
-      ctx.fillStyle = '#003366';
-      ctx.font = 'bold 12.5px sans-serif';
-      ctx.fillText("XXXXXX, ANDHRA PRADESH", x, 222);
-
-      ctx.fillStyle = '#64748b';
-      ctx.font = 'bold 9px sans-serif';
-      ctx.fillText("POLLING STATION:", x, 246);
-      ctx.fillStyle = '#0f172a';
-      ctx.font = 'bold 11px sans-serif';
-      ctx.fillText("Polling Station No. XXXXXX", x, 258);
-
-      ctx.fillStyle = '#64748b';
-      ctx.font = 'bold 8px sans-serif';
-      ctx.fillText("BIOMETRIC STATUS:", x, 272);
-      ctx.fillStyle = '#059669';
-      ctx.font = 'bold 10px sans-serif';
-      ctx.fillText("✓ VERIFIED (UIDAI FINGERPRINT MATCH)", x + 98, 272);
-
-      // Photo
+      // Elector Photo on Right
       const photoImg = document.getElementById('cardVoterPhoto');
       try {
-        ctx.drawImage(photoImg, 22, 74, 115, 135);
-        ctx.strokeStyle = '#334155';
-        ctx.lineWidth = 1.5;
-        ctx.strokeRect(22, 74, 115, 135);
+        ctx.drawImage(photoImg, 444, 120, 158, 194);
       } catch (err) {
-        ctx.fillStyle = '#cbd5e1';
-        ctx.fillRect(22, 74, 115, 135);
+        ctx.fillStyle = '#dbeafe';
+        ctx.fillRect(444, 120, 158, 194);
       }
+      ctx.strokeStyle = '#18181b';
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(444, 120, 158, 194);
 
-      // Hologram
-      ctx.fillStyle = '#ca8a04';
-      ctx.beginPath();
-      ctx.arc(80, 242, 16, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '12px sans-serif';
-      ctx.fillText('🇮🇳', 74, 247);
+      const triggerDownload = () => {
+        const link = document.createElement('a');
+        link.download = `Voter_ID_Card_${epic}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      };
 
-      // Footer
-      ctx.fillStyle = '#f8fafc';
-      ctx.fillRect(4, 286, 532, 50);
-      ctx.strokeStyle = '#e2e8f0';
-      ctx.lineWidth = 1;
-      ctx.strokeRect(4, 286, 532, 50);
-
-      const epic = document.getElementById('cardEpicVal').innerText;
-      ctx.fillStyle = '#003366';
-      ctx.font = 'bold 12px monospace';
-      ctx.fillText('EPIC NO: ' + epic, 22, 316);
-
-      ctx.fillStyle = '#64748b';
-      ctx.font = '10.5px sans-serif';
-      ctx.fillText('Part No: XXX • AC: XXXXXX', 320, 316);
-
-      const link = document.createElement('a');
-      link.download = `Voter_ID_Card_${epic}.png`;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
+      // Draw Ashoka Emblem SVG onto top-left before exporting
+      const svgEl = document.getElementById('cardAshokaEmblem');
+      if (svgEl) {
+        const svgData = new XMLSerializer().serializeToString(svgEl);
+        const emblemImg = new Image();
+        emblemImg.onload = () => {
+          ctx.drawImage(emblemImg, 42, 22, 74, 92);
+          triggerDownload();
+        };
+        emblemImg.onerror = triggerDownload;
+        emblemImg.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgData);
+      } else {
+        triggerDownload();
+      }
     }
 
     function restartApplicationFlow() {
